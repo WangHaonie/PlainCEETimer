@@ -367,6 +367,18 @@ LRESULT PlainTimeSpanPick::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARA
                             Invalidate();
                             return 0;
                         }
+
+                        case VK_DELETE:
+                        case VK_BACK:
+                        {
+                            ClearEditBuffer();
+                            seg.nValue = 0;
+                            UpdateSegmentMaxValue();
+                            UpdateValue();
+                            NotifyValueChanged();
+                            Invalidate();
+                            return 0;
+                        }
                     }
                 }
             }
