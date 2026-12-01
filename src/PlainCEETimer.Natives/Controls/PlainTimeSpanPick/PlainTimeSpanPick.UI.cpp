@@ -399,14 +399,14 @@ LRESULT PlainTimeSpanPick::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARA
             HBITMAP bmOld = SelectBitmap(cdc, bm);
             LPCTRLCOLORS colors = &m_crCtrlColors;
 
-            HBRUSH hBgBrush = CreateSolidBrush(colors->backText);
-            FillRect(cdc, &rc, hBgBrush);
-            DeleteObject(hBgBrush);
+            HBRUSH hbrBack = CreateSolidBrush(colors->backText);
+            FillRect(cdc, &rc, hbrBack);
+            DeleteObject(hbrBack);
 
             COLORREF crBd = GetSysColor(enabled ? COLOR_ACTIVEBORDER : COLOR_WINDOWFRAME);
-            HBRUSH hBorderBrush = CreateSolidBrush(crBd);
-            FrameRect(cdc, &rc, hBorderBrush);
-            DeleteObject(hBorderBrush);
+            HBRUSH hbrBd = CreateSolidBrush(crBd);
+            FrameRect(cdc, &rc, hbrBd);
+            DeleteObject(hbrBd);
             HFONT fontOld = SelectFont(cdc, m_hFont);
 
             TEXTMETRIC tm;
