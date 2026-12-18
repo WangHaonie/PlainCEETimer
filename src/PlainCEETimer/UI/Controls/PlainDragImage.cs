@@ -94,7 +94,7 @@ public sealed class PlainDragImage : PlainPopup
         var sz = c.ClientSize;
         var cx = Math.Max(1, sz.Width);
         var cy = Math.Max(1, sz.Height);
-        var bm = new Bitmap(cx, cy, PixelFormat.Format32bppRgb);
+        var bm = new Bitmap(cx, cy);
 
         if (PrintWindow(c.Handle, bm))
         {
@@ -108,7 +108,7 @@ public sealed class PlainDragImage : PlainPopup
         var y = Math.Max(0, sp.Y - rc.Top);
         var wcx = Math.Max(cx + x, rc.Right - rc.Left);
         var wcy = Math.Max(cy + y, rc.Bottom - rc.Top);
-        bm = new Bitmap(wcx, wcy, PixelFormat.Format32bppRgb);
+        bm = new Bitmap(wcx, wcy);
         c.DrawToBitmap(bm, new(0, 0, wcx, wcy));
         return bm.Clone(new(x, y, cx, cy), PixelFormat.Format32bppRgb);
     }

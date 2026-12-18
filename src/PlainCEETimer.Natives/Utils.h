@@ -99,7 +99,7 @@ constexpr DWORD TString_iGetHashCode(const T* str) noexcept
 
     while (*str)
     {
-        hash ^= static_cast<DWORD>(TString_ToLower(*str));
+        hash ^= CastS(DWORD, TString_ToLower(*str));
         hash *= 16777619U;
         ++str;
     }
