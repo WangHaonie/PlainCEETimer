@@ -68,19 +68,28 @@ public class ArrayEqualityComparer<T>(IEqualityComparer<T> comparer) : IEquality
 
     public int GetHashCode(T[] obj)
     {
+        return GetHashCode(obj, comparer, new HashCode());
+    }
+
+    public static int GetHashCode(T[] obj, IEqualityComparer<T> comparer, IHashCodeBuilder hb)
+    {
+        if (hb == null)
+        {
+            throw new ArgumentNullException(nameof(hb));
+        }
+
         if (obj.IsNullOrEmpty())
         {
             return 0;
         }
 
-        var hashCode = new HashCode();
         var length = obj.Length;
 
         if (length <= SampleSize)
         {
             for (int i = 0; i < length; i++)
             {
-                hashCode.Add(comparer.GetHashCode(obj[i]));
+                hb.Add(comparer.GetHashCode(obj[i]));
             }
         }
         else
@@ -89,11 +98,11 @@ public class ArrayEqualityComparer<T>(IEqualityComparer<T> comparer) : IEquality
 
             for (int i = 0; i < SampleSize; i++)
             {
-                hashCode.Add(comparer.GetHashCode(obj[sample[i]]));
+                hb.Add(comparer.GetHashCode(obj[sample[i]]));
             }
         }
 
-        return hashCode.Combine();
+        return hb.Combine();
     }
 
     private static int[] EnsureIndices(int total)

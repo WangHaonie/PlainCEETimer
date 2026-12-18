@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace PlainCEETimer.Modules;
 
-public class HashCode
+public class HashCode : IHashCodeBuilder
 {
     private int hash = 17;
 
@@ -19,7 +19,7 @@ public class HashCode
 
     public HashCode Add<T>(T[] value, IEqualityComparer<T> comparer)
     {
-        return CombineCore(new ArrayEqualityComparer<T>(comparer).GetHashCode(value));
+        return CombineCore(ArrayEqualityComparer<T>.GetHashCode(value, comparer, this));
     }
 
     public int Combine()
@@ -32,5 +32,10 @@ public class HashCode
     {
         hash = unchecked((hash * 397) ^ hashCode);
         return this;
+    }
+
+    void IHashCodeBuilder.Add<T>(T obj)
+    {
+        Add(obj);
     }
 }
