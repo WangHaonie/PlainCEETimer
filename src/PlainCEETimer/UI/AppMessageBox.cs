@@ -160,7 +160,7 @@ public class AppMessageBox(IAppWindow parent = null) : IDialogService
         private MessageLevel(string description, ref Bitmap icon, int iconIndex, SystemSound sound)
         {
             Description = description;
-            icon ??= HICON.FromFile("imageres.dll", iconIndex).ToIcon().ToBitmap();
+            icon ??= Win32UI.ExtractIconFromFile("imageres.dll", iconIndex).ToIcon().ToBitmap();
             Icon = icon;
             Sound = sound;
         }

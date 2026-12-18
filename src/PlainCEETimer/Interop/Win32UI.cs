@@ -209,7 +209,7 @@ internal unsafe static class Win32UI
     */
 
     [DllImport(App.Shell32Dll, CharSet = CharSet.Unicode)]
-    public static extern uint ExtractIconEx(string lpszFile, int nIconIndex, out HICON phiconLarge, HICON* phiconSmall, int nIcons);
+    private static extern uint ExtractIconEx(string lpszFile, int nIconIndex, out HICON phiconLarge, HICON* phiconSmall, int nIcons);
 
     [DllImport(App.NativesDll, EntryPoint = "#2")]
     public static extern bool PnRunColorDialog(IntPtr hWndOwner, WNDPROC lpfnHookProc, COLORREF* lpColor, COLORREF* lpCustomColors);
@@ -327,6 +327,12 @@ internal unsafe static class Win32UI
 
     [DllImport(App.NativesDll, EntryPoint = "#75")]
     public static extern void PnSetWindowPeekStyle(IntPtr hWnd, int dwStyle);
+
+    public unsafe static HICON ExtractIconFromFile(string file, int index = 0)
+    {
+        ExtractIconEx(file, index, out var hi, null, 1);
+        return hi;
+    }
 
     public static nint SendMessage(IntPtr hWnd, int msg, int wParam, int lParam)
     {

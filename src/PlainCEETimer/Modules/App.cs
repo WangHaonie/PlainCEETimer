@@ -36,7 +36,7 @@ internal partial class App
 
     public Version VersionObject => field ??= Version.Parse(AppInfo.Version);
 
-    public Icon AppIcon => appIcon ??= HICON.FromFile(ExecutablePath).ToIcon();
+    public Icon AppIcon => appIcon ??= Win32UI.ExtractIconFromFile(ExecutablePath).ToIcon();
 
     [BackingField("isExiting")]
     public partial bool IsExiting { get; }

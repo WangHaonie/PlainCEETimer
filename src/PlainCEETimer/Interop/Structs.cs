@@ -49,21 +49,16 @@ public struct RECT
     }
 }
 
-public readonly struct HICON
+public struct HICON
 {
-    private readonly IntPtr value;
+    private nint value;
 
     public Icon ToIcon()
     {
         var result = Icon.FromHandle(value).Copy();
         Win32UI.DestroyIcon(this);
+        value = NInt.Zero;
         return result;
-    }
-
-    public unsafe static HICON FromFile(string file, int index = 0)
-    {
-        Win32UI.ExtractIconEx(file, index, out var hi, null, 1);
-        return hi;
     }
 }
 
