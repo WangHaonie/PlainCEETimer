@@ -112,6 +112,12 @@ internal partial class App
         }
     }
 
+    public void PopupAndRestart(IDialogService d, string message)
+    {
+        d.Warn(message);
+        Shutdown(true);
+    }
+
     public string WriteException(Exception ex)
     {
         lock (syncLock1)

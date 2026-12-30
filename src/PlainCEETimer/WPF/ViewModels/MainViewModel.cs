@@ -164,6 +164,10 @@ public sealed partial class MainViewModel : ObservableObject, ISupportInitialize
         Owner = MessageX.Owner;
         WindowVisibility = new(Styles, SetCountdownRecipient);
         WindowManager.Current.ActivateRequested += (_, _) => WindowVisibility.Show(true);
+
+        var g = app.AppConfig.General;
+        Styles.ShowInTaskbar = GetShowInTaskbar(g.TopMost, g.TrayIcon);
+
         SystemSettings.EnableTransparency.Changed += SystemSettings_EnableTransparencyChanged;
 
         Initializer.Initialize += (_, _) =>
@@ -440,7 +444,6 @@ public sealed partial class MainViewModel : ObservableObject, ISupportInitialize
         Styles.TopMost = topmost;
         BorderColorObj = General.BorderColor;
         WindowManager.Current.OnTopMostChanged(General.UniTopMost);
-        Styles.ShowInTaskbar = !topmost;
         Styles.Opacity = General.Opacity / 100D;
         ApplyBackdropStyle();
         Styles.SetPeekStyle(General.Peek);
@@ -480,12 +483,26 @@ public sealed partial class MainViewModel : ObservableObject, ISupportInitialize
 
         if (!ConfigValidator.ValidateNeeded && IsWpf != newIsWpf)
         {
-            MessageX.Warn("需要重启程序以更换主窗口渲染方式！");
-            app.Shutdown(true);
+            app.PopupAndRestart(MessageX, "需要重启程序以更换主窗口渲染方式！");
             return;
         }
 
         IsWpf = newIsWpf;
+
+        var newstb = GetShowInTaskbar(topmost, ShowTrayIcon);
+
+        if (Styles.ShowInTaskbar != newstb)
+        {
+            if (IsWpf)
+            {
+                Styles.ShowInTaskbar = newstb;
+            }
+            else if (!ConfigValidator.ValidateNeeded)
+            {
+                app.PopupAndRestart(MessageX, "需要重启程序以应用任务栏图标设置！");
+                return;
+            }
+        }
     }
 
     private void ApplyBackdropStyle()
@@ -776,6 +793,11 @@ public sealed partial class MainViewModel : ObservableObject, ISupportInitialize
     private static void EnsureCountdown()
     {
         CountdownManager.EnsureService();
+    }
+
+    private static bool GetShowInTaskbar(bool tm, bool icon)
+    {
+        return !(tm || icon);
     }
 
     private static uint MakeTint(Color c)
