@@ -27,15 +27,14 @@
         <KeyBinding Key="Esc" Command="{Binding HandleEscapeCommand}" />
         <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding ToggleFullScreenCommand}" />
     </Window.InputBindings>
-    <Border Background="{Binding BackBrush}">
+    <Border Background="{Binding BackBrush}" MouseMove="Window_MouseMove">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Grid x:Name="CountdownArea" Grid.Column="0" Background="Transparent"
-                  MouseMove="CountdownArea_MouseMove">
+            <Grid x:Name="CountdownArea" Grid.Column="0" Background="Transparent">
                 <StackPanel x:Name="CountdownHost"
                             HorizontalAlignment="Stretch" VerticalAlignment="Center">
                     <TextBlock x:Name="PrevText" Margin="12,8"

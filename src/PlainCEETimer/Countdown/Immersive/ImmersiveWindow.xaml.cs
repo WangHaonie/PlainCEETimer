@@ -140,8 +140,15 @@ public sealed partial class ImmersiveWindow : AppWindow
         }
     }
 
+    protected override void OnDeactivated(EventArgs e)
+    {
+        RestoreCursor();
+        base.OnDeactivated(e);
+    }
+
     protected override void OnClosed()
     {
+        RestoreCursor();
         IdleDebouncer.Destroy();
         SaveWindowState();
         vm.PropertyChanged -= ViewModel_PropertyChanged;
@@ -433,9 +440,9 @@ public sealed partial class ImmersiveWindow : AppWindow
         vm.SaveSidebarWidth(cxSidebarUser);
     }
 
-    private void CountdownArea_MouseMove(object sender, MouseEventArgs e)
+    private void Window_MouseMove(object sender, MouseEventArgs e)
     {
-        var position = e.GetPosition(CountdownArea);
+        var position = e.GetPosition(this);
 
         if (mouseMoved && (position - lastMousePos).Length < MouseMoveThreshold)
         {
@@ -446,6 +453,7 @@ public sealed partial class ImmersiveWindow : AppWindow
         lastMousePos = position;
         lastActivateTick = DateTime.TickCount;
         IdleDebouncer.Debounce(IdleAction);
+        RestoreCursor();
 
         if (!isActivated)
         {
@@ -538,6 +546,19 @@ public sealed partial class ImmersiveWindow : AppWindow
         {
             isActivated = false;
             UpdateControls();
+
+            if (IsActive && !SidebarPanel.IsMouseOver)
+            {
+                CountdownArea.Cursor = Cursors.None;
+            }
+        }
+    }
+
+    private void RestoreCursor()
+    {
+        if (CountdownArea.Cursor != null)
+        {
+            CountdownArea.Cursor = null;
         }
     }
 
