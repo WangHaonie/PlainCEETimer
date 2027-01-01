@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Forms;
+using System.Windows.Forms.Integration;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Shell;
@@ -14,6 +15,7 @@ using PlainCEETimer.Modules.Annotations.SourceGenerators;
 using PlainCEETimer.Modules.Extensions;
 using PlainCEETimer.Modules.Reflection;
 using PlainCEETimer.UI;
+using PlainCEETimer.UI.Controls;
 using PlainCEETimer.UI.Core;
 using PlainCEETimer.WPF.Extensions;
 using PlainCEETimer.WPF.Modules;
@@ -238,6 +240,12 @@ public partial class AppWindow : Window, IAppWindow
 
         ThemeHelper.Attach(this, ref themeHelper);
         RefreshSuggestedMaxWidth();
+
+        if (App.Current.MainWindow is AppForm)
+        {
+            ElementHost.EnableModelessKeyboardInterop(this);
+        }
+
         base.OnSourceInitialized(e);
     }
 
