@@ -189,7 +189,7 @@ public abstract class AppForm : Form, IAppWindow, IThemeAwareEx
         }
 
         var tmp = TopMost;
-        WindowState = FormWindowState.Normal;
+        RestoreWindow();
         TopMost = true;
         Show();
         Activate();
@@ -903,6 +903,14 @@ public abstract class AppForm : Form, IAppWindow, IThemeAwareEx
         if (CheckParam(AppWindowStyle.ModelessDialog) && !SuppressDialogEnd)
         {
             OnDialogEnd();
+        }
+    }
+
+    private void RestoreWindow()
+    {
+        if (WindowState == FormWindowState.Minimized)
+        {
+            WindowState = FormWindowState.Normal;
         }
     }
 

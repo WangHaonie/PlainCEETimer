@@ -170,7 +170,7 @@ public partial class AppWindow : Window, IAppWindow
         if (!IsClosed)
         {
             var tmp = Topmost;
-            WindowState = WindowState.Normal;
+            RestoreWindow();
             Topmost = true;
             Show();
             Activate();
@@ -537,6 +537,14 @@ public partial class AppWindow : Window, IAppWindow
     private void UpdateDpiScale(DpiScale dpiScale)
     {
         m_DpiScale = dpiScale;
+    }
+
+    private void RestoreWindow()
+    {
+        if (WindowState == WindowState.Minimized)
+        {
+            WindowState = WindowState.Normal;
+        }
     }
 
     void IThemeAware.UpdateTheme(bool useDark, bool init)
